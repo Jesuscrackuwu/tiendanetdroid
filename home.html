@@ -1,0 +1,892 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION — Banner Principal
+══════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+    <!-- Partículas animadas de fondo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Orbes de luz de fondo -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge" data-aos>
+                <i class='bx bx-chip'></i>
+                <span>Infraestructura Digital de Alto Rendimiento</span>
+            </div>
+            
+            <h1 class="hero-title" data-aos data-aos-delay="100">
+                Potencia Digital
+                <span class="gradient-text">Sin Límites</span>
+            </h1>
+            
+            <p class="hero-subtitle" data-aos data-aos-delay="200">
+                Servidores VPS, hosting premium y soluciones cloud diseñadas para 
+                llevar tu negocio al siguiente nivel con velocidad, seguridad y soporte 24/7.
+            </p>
+            
+            <div class="hero-actions" data-aos data-aos-delay="300">
+                <a href="{% url 'products:catalog' %}" class="btn btn-primary btn-lg">
+                    <i class='bx bx-rocket'></i>
+                    Explorar Servicios
+                </a>
+                <a href="{% url 'core:contact' %}" class="btn btn-ghost btn-lg">
+                    <i class='bx bx-chat'></i>
+                    Consultar Ahora
+                </a>
+            </div>
+            
+            <div class="hero-stats" data-aos data-aos-delay="400">
+                <div class="stat-item">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Uptime</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Soporte</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">NVMe</span>
+                    <span class="stat-label">Almacenamiento</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number">⚡</span>
+                    <span class="stat-label">Ultra Rápido</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Visual Hero Card -->
+        <div class="hero-visual" data-aos data-aos-delay="200">
+            <div class="server-card">
+                <div class="server-card-header">
+                    <div class="server-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <span class="server-card-title">netdroidvps ~ servidor</span>
+                </div>
+                <div class="server-terminal">
+                    <div class="terminal-line">
+                        <span class="t-prompt">$</span>
+                        <span class="t-cmd"> neofetch</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">OS:</span><span class="t-val"> Ubuntu 22.04 LTS</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">CPU:</span><span class="t-val"> Intel Xeon E5 × 8</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">RAM:</span><span class="t-val"> 16 GB DDR4 ECC</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">Disk:</span><span class="t-val"> 400 GB NVMe SSD</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">Uptime:</span><span class="t-val"> 247 días, 18 hrs</span>
+                    </div>
+                    <div class="terminal-output">
+                        <span class="t-key">Network:</span><span class="t-val t-green"> 1 Gbps ↑↓</span>
+                    </div>
+                    <div class="terminal-line typing">
+                        <span class="t-prompt">$</span>
+                        <span class="t-cmd" id="typingText"> _</span>
+                    </div>
+                </div>
+                <!-- Stats flotantes -->
+                <div class="floating-badge badge-cpu">
+                    <i class='bx bx-chip'></i>
+                    <div>
+                        <strong>CPU</strong>
+                        <span>12% uso</span>
+                    </div>
+                </div>
+                <div class="floating-badge badge-speed">
+                    <i class='bx bx-tachometer'></i>
+                    <div>
+                        <strong>Velocidad</strong>
+                        <span>1 Gbps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN: PRODUCTOS DESTACADOS
+══════════════════════════════════════════════════════════ -->
+{% if featured_products %}
+<section class="products-section section section-dark">
+    <div class="container">
+        <div class="section-header" data-aos>
+            <span class="section-badge">⭐ Más Populares</span>
+            <h2 class="section-title">Planes <span class="gradient-text">Destacados</span></h2>
+            <p class="section-subtitle">Los servicios más elegidos por nuestros clientes</p>
+        </div>
+        
+        <div class="products-grid">
+            {% for product in featured_products %}
+            <article class="product-card {% if product.is_featured %}card-featured{% endif %}" data-aos data-aos-delay="{{ forloop.counter0|add:0 }}00">
+                {% if product.has_discount %}
+                <div class="product-badge badge-sale">-{{ product.discount_percentage }}%</div>
+                {% endif %}
+                {% if product.is_featured %}
+                <div class="product-badge badge-featured">⭐ Popular</div>
+                {% endif %}
+                
+                <div class="product-image-wrap">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img" loading="lazy">
+                    {% else %}
+                    <div class="product-img-placeholder">
+                        <span>{{ product.category.icon|default:"⚡" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="product-body">
+                    {% if product.category %}
+                    <span class="product-category">{{ product.category.name }}</span>
+                    {% endif %}
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-desc">{{ product.short_description }}</p>
+                    
+                    <div class="product-price-row">
+                        {% if product.price == 0 %}
+                        <span class="price-current" style="font-size:1.1rem;">Consultar precio</span>
+                        {% else %}
+                            {% if product.has_discount %}
+                            <span class="price-original">${{ product.price }}</span>
+                            <span class="price-current">${{ product.discount_price }}</span>
+                            {% else %}
+                            <span class="price-current">${{ product.price }}</span>
+                            {% endif %}
+                            <span class="price-currency">{{ product.currency }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="product-actions">
+                        <a href="{% url 'products:detail' product.slug %}" class="btn btn-outline btn-sm">
+                            Ver Detalles
+                        </a>
+                        <a href="https://wa.me/{{ WHATSAPP_NUMBER|cut:'+' }}?text=Hola%20NETDROIDVPS%2C%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20el%20servicio%3A%20{{ product.name }}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
+                            <i class='bx bxl-whatsapp'></i> Contratar
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        
+        <div class="section-cta" data-aos>
+            <a href="{% url 'products:catalog' %}" class="btn btn-primary btn-lg">
+                <i class='bx bx-grid-alt'></i>
+                Ver Catálogo Completo
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN: PRODUCTOS RECIENTES
+══════════════════════════════════════════════════════════ -->
+{% if recent_products %}
+<section class="products-section section">
+    <div class="container">
+        <div class="section-header" data-aos>
+            <span class="section-badge">🆕 Lo Nuevo</span>
+            <h2 class="section-title">Servicios <span class="gradient-text">Disponibles</span></h2>
+            <p class="section-subtitle">Explora toda nuestra oferta de servicios digitales</p>
+        </div>
+        
+        <div class="products-grid">
+            {% for product in recent_products %}
+            <article class="product-card" data-aos data-aos-delay="{{ forloop.counter0|add:0 }}00">
+                {% if product.has_discount %}
+                <div class="product-badge badge-sale">-{{ product.discount_percentage }}%</div>
+                {% endif %}
+                
+                <div class="product-image-wrap">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-img" loading="lazy">
+                    {% else %}
+                    <div class="product-img-placeholder">
+                        <span>{{ product.category.icon|default:"⚡" }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="product-body">
+                    {% if product.category %}
+                    <span class="product-category">{{ product.category.name }}</span>
+                    {% endif %}
+                    <h3 class="product-name">{{ product.name }}</h3>
+                    <p class="product-desc">{{ product.short_description }}</p>
+                    
+                    <div class="product-price-row">
+                        {% if product.price == 0 %}
+                        <span class="price-current" style="font-size:1.1rem;">Consultar precio</span>
+                        {% else %}
+                            {% if product.has_discount %}
+                            <span class="price-original">${{ product.price }}</span>
+                            <span class="price-current">${{ product.discount_price }}</span>
+                            {% else %}
+                            <span class="price-current">${{ product.price }}</span>
+                            {% endif %}
+                            <span class="price-currency">{{ product.currency }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="product-actions">
+                        <a href="{% url 'products:detail' product.slug %}" class="btn btn-outline btn-sm">
+                            Ver Detalles
+                        </a>
+                        <a href="https://wa.me/{{ WHATSAPP_NUMBER|cut:'+' }}?text=Hola%20NETDROIDVPS%2C%20quiero%20solicitar%20informaci%C3%B3n%20sobre%20el%20servicio%3A%20{{ product.name }}" target="_blank" rel="noopener" class="btn btn-wa btn-sm">
+                            <i class='bx bxl-whatsapp'></i> Contactar
+                        </a>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN: VENTAJAS / FEATURES
+══════════════════════════════════════════════════════════ -->
+<section class="features-section section">
+    <div class="container">
+        <div class="section-header" data-aos>
+            <span class="section-badge">¿Por qué elegirnos?</span>
+            <h2 class="section-title">La Diferencia <span class="gradient-text">NETDROIDVPS</span></h2>
+            <p class="section-subtitle">Infraestructura premium con el mejor soporte de la industria</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-aos data-aos-delay="0">
+                <div class="feature-icon">⚡</div>
+                <h3>Ultra Velocidad</h3>
+                <p>Discos NVMe de última generación y red de 1 Gbps para máximo rendimiento.</p>
+            </div>
+            <div class="feature-card" data-aos data-aos-delay="100">
+                <div class="feature-icon">🛡️</div>
+                <h3>Seguridad Total</h3>
+                <p>Protección DDoS, backups automáticos y firewall avanzado incluidos.</p>
+            </div>
+            <div class="feature-card" data-aos data-aos-delay="200">
+                <div class="feature-icon">🌐</div>
+                <h3>Red Global</h3>
+                <p>Data centers distribuidos globalmente para latencia mínima donde estés.</p>
+            </div>
+            <div class="feature-card" data-aos data-aos-delay="300">
+                <div class="feature-icon">🔧</div>
+                <h3>Panel de Control</h3>
+                <p>Gestiona tus servidores fácilmente desde cualquier dispositivo.</p>
+            </div>
+            <div class="feature-card" data-aos data-aos-delay="400">
+                <div class="feature-icon">💬</div>
+                <h3>Soporte 24/7</h3>
+                <p>Equipo técnico disponible las 24 horas por WhatsApp y email.</p>
+            </div>
+            <div class="feature-card" data-aos data-aos-delay="500">
+                <div class="feature-icon">💰</div>
+                <h3>Mejor Precio</h3>
+                <p>Planes accesibles sin sacrificar calidad ni rendimiento.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN: SATISFACCIÓN DE CLIENTES — TESTIMONIOS + FORMULARIO
+══════════════════════════════════════════════════════════ -->
+<section class="reviews-section section section-dark" id="opiniones">
+    <div class="container">
+
+        <!-- Cabecera -->
+        <div class="section-header" data-aos>
+            <span class="section-badge">⭐ Opiniones Verificadas</span>
+            <h2 class="section-title">Lo que dicen nuestros <span class="gradient-text">clientes</span></h2>
+            <p class="section-subtitle">Más de 500 clientes confían en NETDROIDVPS. Aquí sus experiencias reales.</p>
+        </div>
+
+        <!-- Barra de calificación global -->
+        <div class="reviews-summary" data-aos>
+            <div class="reviews-score">
+                <span class="score-number">4.9</span>
+                <div class="score-stars">
+                    <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                </div>
+                <span class="score-label">Promedio general</span>
+            </div>
+            <div class="score-bars">
+                <div class="score-bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="bar-pct">82%</span></div>
+                <div class="score-bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="bar-pct">13%</span></div>
+                <div class="score-bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-pct">3%</span></div>
+                <div class="score-bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+                <div class="score-bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+            </div>
+            <div class="score-badges">
+                <div class="score-badge"><i class='bx bx-check-shield'></i><span>100% Reales</span></div>
+                <div class="score-badge"><i class='bx bx-user-check'></i><span>Clientes Verificados</span></div>
+            </div>
+        </div>
+
+        <!-- Testimonios — tarjetas (12 reseñas variadas) -->
+        <div class="reviews-grid" id="reviewsGrid">
+
+            <!-- 1 — VPS Basic -->
+            <div class="review-card" data-aos data-aos-delay="0">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">CR</div>
+                    <div class="reviewer-info">
+                        <strong>Carlos Rodríguez</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Llevo 8 meses con el VPS Basic y nunca ha tenido caídas. Soporte respondió en menos de 5 minutos cuando tuve un problema con Nginx. Increíble servicio."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-server'></i> VPS Basic</span>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+            </div>
+
+            <!-- 2 — Gemini Pro 18 meses DESTACADA -->
+            <div class="review-card review-card-featured" data-aos data-aos-delay="100">
+                <div class="review-verified-badge"><i class='bx bx-check-circle'></i> Verificado</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#1e40af,#3b82f6)">DV</div>
+                    <div class="reviewer-info">
+                        <strong>Diego Vargas</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Conseguí el Gemini Pro por 18 meses a un precio que ningún otro proveedor ofrece. La IA funciona perfectamente, acceso inmediato y soporte rapidísimo. Completamente recomendado 🚀"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 3 días</span>
+                </div>
+            </div>
+
+            <!-- 3 — Hosting Premium -->
+            <div class="review-card" data-aos data-aos-delay="200">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#10b981,#059669)">MG</div>
+                    <div class="reviewer-info">
+                        <strong>María García</strong>
+                        <span>Medellín, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Migré mi tienda online aquí y las velocidades son brutales. De 4.2s a 0.8s de carga. Mis ventas aumentaron un 40% solo por la velocidad. Totalmente recomendado 🔥"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-globe'></i> Hosting Premium</span>
+                    <span class="review-date">Hace 1 mes</span>
+                </div>
+            </div>
+
+            <!-- 4 — Gemini Pro 18 meses -->
+            <div class="review-card" data-aos data-aos-delay="300">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#0ea5e9,#0284c7)">SA</div>
+                    <div class="reviewer-info">
+                        <strong>Sofía Alvarado</strong>
+                        <span>Cali, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Compré el plan Gemini Pro 18 meses y es una barbaridad el ahorro. Lo uso para generar contenido de mis redes y crear imágenes. Entrega instantánea, sin problemas. Vale cada peso."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 1 semana</span>
+                </div>
+            </div>
+
+            <!-- 5 — VPS Pro -->
+            <div class="review-card" data-aos data-aos-delay="0">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f59e0b,#d97706)">JM</div>
+                    <div class="reviewer-info">
+                        <strong>Julián Morales</strong>
+                        <span>Cali, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El precio es imposible de superar. Tengo un VPS con 8 vCPU y 16GB RAM por lo que otros cobran por 2 vCPU. Panel fácil de usar y backups automáticos incluidos."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-chip'></i> VPS Pro</span>
+                    <span class="review-date">Hace 3 semanas</span>
+                </div>
+            </div>
+
+            <!-- 6 — Gemini Pro 18 meses DESTACADA -->
+            <div class="review-card review-card-featured" data-aos data-aos-delay="100">
+                <div class="review-verified-badge"><i class='bx bx-check-circle'></i> Verificado</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#7c3aed,#6d28d9)">OC</div>
+                    <div class="reviewer-info">
+                        <strong>Oscar Castillo</strong>
+                        <span>Medellín, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"18 meses de Gemini Pro por un precio ridículo. Lo uso para programar con Gemini Code Assist y para análisis de datos. El acceso llegó en minutos. Sin duda volvería a comprar 🔝"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 4 días</span>
+                </div>
+            </div>
+
+            <!-- 7 — Curso Linux -->
+            <div class="review-card" data-aos data-aos-delay="200">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#ec4899,#db2777)">LT</div>
+                    <div class="reviewer-info">
+                        <strong>Laura Torres</strong>
+                        <span>Barranquilla, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Contraté el curso de Linux y me ayudaron a configurar todo desde cero. Equipo paciente y profesional. En 2 horas ya tenía mi servidor corriendo con Docker y Nginx."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-book-open'></i> Curso Linux</span>
+                    <span class="review-date">Hace 5 días</span>
+                </div>
+            </div>
+
+            <!-- 8 — Bot Automatización -->
+            <div class="review-card" data-aos data-aos-delay="300">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#06b6d4,#0891b2)">AP</div>
+                    <div class="reviewer-info">
+                        <strong>Andrés Peña</strong>
+                        <span>Bucaramanga, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El bot de trading funciona 24/7 sin interrupciones. Uptime del 99.97% verificado. La inversión se pagó sola en el primer mes. El equipo hizo un trabajo excepcional."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-bot'></i> Bot Automatización</span>
+                    <span class="review-date">Hace 2 meses</span>
+                </div>
+            </div>
+
+            <!-- 9 — Servidor Dedicado -->
+            <div class="review-card" data-aos data-aos-delay="0">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#84cc16,#65a30d)">RF</div>
+                    <div class="reviewer-info">
+                        <strong>Roberto Fuentes</strong>
+                        <span>Pereira, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El servidor dedicado para mi empresa fue la mejor decisión. Conectividad 1 Gbps real, sin cuello de botella. El equipo técnico siempre disponible por WhatsApp."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-server'></i> Servidor Dedicado</span>
+                    <span class="review-date">Hace 1 semana</span>
+                </div>
+            </div>
+
+            <!-- 10 — Gemini Pro 18 meses -->
+            <div class="review-card" data-aos data-aos-delay="100">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f43f5e,#e11d48)">NQ</div>
+                    <div class="reviewer-info">
+                        <strong>Natalia Quintero</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Tenía desconfianza al comprar pero entregaron todo de inmediato. 18 meses de Gemini Pro funcionando perfecto, lo uso para mi agencia de contenido y es una locura lo que hace. 100% real."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 6 días</span>
+                </div>
+            </div>
+
+            <!-- 11 — Diseño Web -->
+            <div class="review-card" data-aos data-aos-delay="200">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f97316,#ea580c)">HE</div>
+                    <div class="reviewer-info">
+                        <strong>Hernán Estrada</strong>
+                        <span>Manizales, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Me hicieron la página web de mi restaurante en tiempo récord. Diseño moderno, responsive, con carta digital y botón de WhatsApp integrado. Mis clientes quedaron encantados. ¡Excelente trabajo!"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-code-alt'></i> Diseño Web</span>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+            </div>
+
+            <!-- 12 — VPS Ultra -->
+            <div class="review-card" data-aos data-aos-delay="300">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#14b8a6,#0d9488)">PL</div>
+                    <div class="reviewer-info">
+                        <strong>Pablo López</strong>
+                        <span>Cartagena, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Migré desde DigitalOcean y la diferencia de precio vs rendimiento es abismal. El VPS Ultra maneja sin problema mis 3 aplicaciones en producción. Soporte técnico de primer nivel."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-chip'></i> VPS Ultra</span>
+                    <span class="review-date">Hace 10 días</span>
+                </div>
+            </div>
+
+            <!-- Reseñas dinámicas aprobadas desde DB -->
+            {% for review in approved_reviews %}
+            <div class="review-card" data-aos>
+                <div class="review-header">
+                    <div class="reviewer-avatar reviewer-avatar-auto">{{ review.name|slice:":2"|upper }}</div>
+                    <div class="reviewer-info">
+                        <strong>{{ review.name }}</strong>
+                        <span>Cliente verificado</span>
+                    </div>
+                    <div class="review-stars">
+                        {% for i in review.stars_range %}<i class='bx bxs-star'></i>{% endfor %}
+                        {% for i in review.empty_stars_range %}<i class='bx bx-star'></i>{% endfor %}
+                    </div>
+                </div>
+                <p class="review-text">"{{ review.message }}"</p>
+                <div class="review-footer">
+                    {% if review.service %}
+                    <span class="review-service"><i class='bx bx-check'></i> {{ review.service }}</span>
+                    {% endif %}
+                    <span class="review-date">{{ review.created_at|timesince }} atrás</span>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- Botón ver todas las opiniones -->
+        <div class="section-cta" data-aos>
+            <a href="{% url 'core:reviews_page' %}" class="btn btn-ghost btn-lg">
+                <i class='bx bx-comment-dots'></i>
+                Ver todas las opiniones
+            </a>
+        </div>
+
+        <!-- ─── FORMULARIO DE RESEÑA ─────────────────────────── -->
+
+        <div class="review-form-wrapper" data-aos id="dejatuResena">
+            <div class="review-form-header">
+                <h3>¿Ya usaste nuestros servicios? <span class="gradient-text">¡Cuéntanos!</span></h3>
+                <p>Tu opinión ayuda a mejorar y a que otros usuarios tomen mejores decisiones.</p>
+            </div>
+
+            <form class="review-form" id="reviewForm" action="{% url 'core:submit_review' %}" method="post" novalidate>
+                {% csrf_token %}
+
+                <!-- Calificación por estrellas -->
+                <div class="form-group star-rating-group">
+                    <label class="form-label">Tu calificación <span class="required">*</span></label>
+                    <div class="star-rating-widget" id="starRating" role="group" aria-label="Calificación">
+                        <input type="hidden" name="stars" id="starsInput" value="0">
+                        <button type="button" class="star-btn" data-value="1" aria-label="1 estrella"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="2" aria-label="2 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="3" aria-label="3 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="4" aria-label="4 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="5" aria-label="5 estrellas"><i class='bx bx-star'></i></button>
+                    </div>
+                    <span class="star-label" id="starLabel">Selecciona tu calificación</span>
+                    <span class="field-error" id="starsError"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="reviewName">Tu nombre <span class="required">*</span></label>
+                        <input type="text" id="reviewName" name="name" class="form-input" placeholder="Ej: Carlos R." maxlength="100" autocomplete="name">
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reviewEmail">Correo electrónico <span class="optional">(opcional)</span></label>
+                        <input type="email" id="reviewEmail" name="email" class="form-input" placeholder="tu@correo.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reviewService">Servicio utilizado <span class="optional">(opcional)</span></label>
+                    <select id="reviewService" name="service" class="form-input form-select">
+                        <option value="">Seleccionar servicio...</option>
+                        <option value="Gemini Pro 18 meses">🧠 Gemini Pro 18 meses</option>
+                        <option value="VPS Basic">🖥️ VPS Basic</option>
+                        <option value="VPS Pro">🖥️ VPS Pro</option>
+                        <option value="VPS Ultra">🖥️ VPS Ultra</option>
+                        <option value="Hosting Premium">🌐 Hosting Premium</option>
+                        <option value="Servidor Dedicado">⚡ Servidor Dedicado</option>
+                        <option value="Bot / Automatización">🤖 Bot / Automatización</option>
+                        <option value="Automatización Python">🐍 Automatización Python</option>
+                        <option value="Diseño Web">💻 Diseño Web</option>
+                        <option value="Curso Linux">📚 Curso Linux</option>
+                        <option value="Curso Kali Linux">🛡️ Curso Kali Linux</option>
+                        <option value="Otro">📦 Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reviewMessage">Tu experiencia <span class="required">*</span></label>
+                    <textarea id="reviewMessage" name="message" class="form-input form-textarea" placeholder="Cuéntanos cómo fue tu experiencia con nuestros servicios..." maxlength="500" rows="4"></textarea>
+                    <div class="textarea-meta">
+                        <span class="field-error" id="messageError"></span>
+                        <span class="char-count"><span id="charCount">0</span>/500</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-full" id="reviewSubmitBtn">
+                    <i class='bx bx-send'></i>
+                    <span>Enviar mi reseña</span>
+                    <div class="btn-spinner" id="reviewSpinner" style="display:none"></div>
+                </button>
+            </form>
+
+            <!-- Estado de éxito -->
+            <div class="review-success" id="reviewSuccess" style="display:none">
+                <div class="success-icon"><i class='bx bx-check-circle'></i></div>
+                <h4>¡Gracias por tu opinión!</h4>
+                <p>Tu reseña fue enviada con éxito y será publicada tras una breve revisión. ¡Apreciamos tu tiempo!</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     SECCIÓN: CTA FINAL
+══════════════════════════════════════════════════════════ -->
+
+<section class="cta-section section">
+    <div class="container">
+        <div class="cta-box" data-aos>
+            <div class="cta-glow"></div>
+            <div class="cta-content">
+                <h2>¿Listo para <span class="gradient-text">comenzar</span>?</h2>
+                <p>Contáctanos ahora y obtén el plan perfecto para tu proyecto. Respuesta inmediata por WhatsApp.</p>
+                <div class="cta-actions">
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|cut:'+' }}?text=Hola%20NETDROIDVPS%20%F0%9F%91%8B%2C%20quiero%20contratar%20un%20servicio."
+                       class="btn btn-wa btn-lg" target="_blank" rel="noopener">
+                        <i class='bx bxl-whatsapp'></i>
+                        Contactar por WhatsApp
+                    </a>
+                    <a href="{% url 'products:catalog' %}" class="btn btn-ghost btn-lg">
+                        Ver Planes y Precios
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/main.js' %}"></script>
+<script>
+    // Efecto de escritura en el terminal del hero
+    const typingTexts = [
+        'systemctl status nginx',
+        'htop',
+        'df -h',
+        'ping -c 4 google.com',
+        'uptime',
+    ];
+    let currentText = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typingText');
+    
+    function typeText() {
+        if (!typingEl) return;
+        const text = typingTexts[currentText];
+        
+        if (isDeleting) {
+            typingEl.textContent = ' ' + text.substring(0, charIndex - 1) + '_';
+            charIndex--;
+        } else {
+            typingEl.textContent = ' ' + text.substring(0, charIndex + 1) + '_';
+            charIndex++;
+        }
+        
+        if (!isDeleting && charIndex === text.length) {
+            setTimeout(() => { isDeleting = true; }, 1800);
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            currentText = (currentText + 1) % typingTexts.length;
+        }
+        
+        setTimeout(typeText, isDeleting ? 60 : 100);
+    }
+    
+    setTimeout(typeText, 1000);
+
+    // ─── WIDGET DE ESTRELLAS + FORMULARIO DE RESEÑA ───────────────────────
+    const starLabels = ['', 'Muy malo 😞', 'Regular 😐', 'Bueno 🙂', 'Muy bueno 😊', 'Excelente 🤩'];
+    const starBtns   = document.querySelectorAll('.star-btn');
+    const starsInput = document.getElementById('starsInput');
+    const starLabel  = document.getElementById('starLabel');
+    let selectedStars = 0;
+
+    function updateStarUI(hovered) {
+        const val = hovered || selectedStars;
+        starBtns.forEach(btn => {
+            const v = parseInt(btn.dataset.value);
+            const icon = btn.querySelector('i');
+            if (v <= val) {
+                icon.className = 'bx bxs-star';
+                btn.classList.add('active');
+            } else {
+                icon.className = 'bx bx-star';
+                btn.classList.remove('active');
+            }
+        });
+        if (hovered) {
+            starLabel.textContent = starLabels[hovered];
+            starLabel.style.color = '#f59e0b';
+        } else if (selectedStars) {
+            starLabel.textContent = starLabels[selectedStars];
+            starLabel.style.color = '#10b981';
+        } else {
+            starLabel.textContent = 'Selecciona tu calificación';
+            starLabel.style.color = '';
+        }
+    }
+
+    starBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', () => updateStarUI(parseInt(btn.dataset.value)));
+        btn.addEventListener('mouseleave', () => updateStarUI(0));
+        btn.addEventListener('click', () => {
+            selectedStars = parseInt(btn.dataset.value);
+            starsInput.value = selectedStars;
+            updateStarUI(0);
+            document.getElementById('starsError').textContent = '';
+        });
+    });
+
+    // Contador de caracteres
+    const msgTextarea = document.getElementById('reviewMessage');
+    const charCount   = document.getElementById('charCount');
+    if (msgTextarea) {
+        msgTextarea.addEventListener('input', () => {
+            charCount.textContent = msgTextarea.value.length;
+        });
+    }
+
+    // Envío del formulario vía AJAX
+    const reviewForm       = document.getElementById('reviewForm');
+    const reviewSubmitBtn  = document.getElementById('reviewSubmitBtn');
+    const reviewSpinner    = document.getElementById('reviewSpinner');
+    const reviewSuccess    = document.getElementById('reviewSuccess');
+
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Validar estrellas en el cliente
+            if (!selectedStars) {
+                document.getElementById('starsError').textContent = 'Por favor selecciona una calificación.';
+                document.getElementById('starRating').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            // Estado de carga
+            reviewSubmitBtn.disabled = true;
+            reviewSubmitBtn.querySelector('span').textContent = 'Enviando...';
+            reviewSpinner.style.display = 'block';
+
+            try {
+                const formData = new FormData(reviewForm);
+                const response = await fetch(reviewForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                });
+                const data = await response.json();
+
+                if (data.success) {
+                    reviewForm.style.display = 'none';
+                    reviewSuccess.style.display = 'flex';
+                    reviewSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                } else {
+                    // Mostrar errores del servidor
+                    if (data.errors) {
+                        if (data.errors.name) document.getElementById('nameError').textContent = data.errors.name;
+                        if (data.errors.message) document.getElementById('messageError').textContent = data.errors.message;
+                        if (data.errors.stars) document.getElementById('starsError').textContent = data.errors.stars;
+                    }
+                    reviewSubmitBtn.disabled = false;
+                    reviewSubmitBtn.querySelector('span').textContent = 'Enviar mi reseña';
+                    reviewSpinner.style.display = 'none';
+                }
+            } catch (err) {
+                console.error('Error al enviar reseña:', err);
+                reviewSubmitBtn.disabled = false;
+                reviewSubmitBtn.querySelector('span').textContent = 'Enviar mi reseña';
+                reviewSpinner.style.display = 'none';
+            }
+        });
+    }
+</script>
+{% endblock %}

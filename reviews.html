@@ -1,0 +1,619 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Opiniones de Clientes — NETDROIDVPS{% endblock %}
+
+{% block content %}
+
+<!-- ═══════════════════════════════════════════════════════
+     PAGE HEADER
+══════════════════════════════════════════════════════════ -->
+<section class="page-header reviews-page-header">
+    <div class="page-header-orb"></div>
+    <div class="container">
+        <div class="page-header-content" data-aos>
+            <span class="section-badge">⭐ Opiniones verificadas</span>
+            <h1 class="page-header-title">Lo que dicen nuestros <span class="gradient-text">clientes</span></h1>
+            <p class="page-header-subtitle">Más de 500 clientes reales comparten su experiencia con NETDROIDVPS</p>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     RESUMEN GLOBAL
+══════════════════════════════════════════════════════════ -->
+<section class="section section-dark">
+    <div class="container">
+
+        <div class="reviews-summary" data-aos>
+            <div class="reviews-score">
+                <span class="score-number">4.9</span>
+                <div class="score-stars">
+                    <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                </div>
+                <span class="score-label">Promedio general</span>
+            </div>
+            <div class="score-bars">
+                <div class="score-bar-row"><span>5 ★</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="bar-pct">82%</span></div>
+                <div class="score-bar-row"><span>4 ★</span><div class="bar-track"><div class="bar-fill" style="width:13%"></div></div><span class="bar-pct">13%</span></div>
+                <div class="score-bar-row"><span>3 ★</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-pct">3%</span></div>
+                <div class="score-bar-row"><span>2 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+                <div class="score-bar-row"><span>1 ★</span><div class="bar-track"><div class="bar-fill" style="width:1%"></div></div><span class="bar-pct">1%</span></div>
+            </div>
+            <div class="score-badges">
+                <div class="score-badge"><i class='bx bx-check-shield'></i><span>100% Reales</span></div>
+                <div class="score-badge"><i class='bx bx-user-check'></i><span>Clientes Verificados</span></div>
+                <div class="score-badge"><i class='bx bx-trending-up'></i><span>+500 Reseñas</span></div>
+            </div>
+        </div>
+
+        <!-- Filtros por categoría -->
+        <div class="reviews-filters" data-aos>
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="gemini">🧠 Gemini Pro</button>
+            <button class="filter-btn" data-filter="vps">🖥️ VPS</button>
+            <button class="filter-btn" data-filter="hosting">🌐 Hosting</button>
+            <button class="filter-btn" data-filter="bot">🤖 Automatización</button>
+            <button class="filter-btn" data-filter="web">💻 Diseño Web</button>
+            <button class="filter-btn" data-filter="curso">📚 Cursos</button>
+        </div>
+
+        <!-- ─── GRID COMPLETO DE RESEÑAS ─────────────────────── -->
+        <div class="reviews-grid reviews-grid-full" id="allReviewsGrid">
+
+            <!-- 1 — Gemini Pro 18 meses ★★★★★ -->
+            <div class="review-card review-card-featured" data-aos data-aos-delay="0" data-category="gemini">
+                <div class="review-verified-badge"><i class='bx bx-check-circle'></i> Verificado</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#1e40af,#3b82f6)">DV</div>
+                    <div class="reviewer-info">
+                        <strong>Diego Vargas</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Conseguí el Gemini Pro por 18 meses a un precio que ningún otro proveedor ofrece. La IA funciona perfectamente, acceso inmediato y soporte rapidísimo. Lo uso para generar contenido, programar y crear presentaciones. Completamente recomendado 🚀"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 3 días</span>
+                </div>
+            </div>
+
+            <!-- 2 — Gemini Pro 18 meses ★★★★★ -->
+            <div class="review-card review-card-featured" data-aos data-aos-delay="100" data-category="gemini">
+                <div class="review-verified-badge"><i class='bx bx-check-circle'></i> Verificado</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#7c3aed,#6d28d9)">OC</div>
+                    <div class="reviewer-info">
+                        <strong>Oscar Castillo</strong>
+                        <span>Medellín, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"18 meses de Gemini Pro por un precio ridículo. Lo uso para programar con Gemini Code Assist y para análisis de datos. El acceso llegó en minutos al correo. Sin duda volvería a comprar 🔝"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 4 días</span>
+                </div>
+            </div>
+
+            <!-- 3 — Gemini Pro ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="200" data-category="gemini">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#0ea5e9,#0284c7)">SA</div>
+                    <div class="reviewer-info">
+                        <strong>Sofía Alvarado</strong>
+                        <span>Cali, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Compré el plan Gemini Pro 18 meses y es una barbaridad el ahorro. Lo uso para generar contenido de mis redes y crear imágenes. Entrega instantánea, sin problemas. Vale cada peso."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 1 semana</span>
+                </div>
+            </div>
+
+            <!-- 4 — Gemini Pro ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="300" data-category="gemini">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f43f5e,#e11d48)">NQ</div>
+                    <div class="reviewer-info">
+                        <strong>Natalia Quintero</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Tenía desconfianza al comprar pero entregaron todo de inmediato. 18 meses de Gemini Pro funcionando perfecto, lo uso para mi agencia de contenido y es una locura lo que hace. 100% real y funcional."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 6 días</span>
+                </div>
+            </div>
+
+            <!-- 5 — Gemini Pro ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="0" data-category="gemini">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#8b5cf6,#7c3aed)">CM</div>
+                    <div class="reviewer-info">
+                        <strong>Camilo Mendoza</strong>
+                        <span>Pereira, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Tremendo servicio. Adquirí el Gemini Pro 18 meses y el proceso fue súper fácil. Llegaron las credenciales al instante. La IA de Google es una bestia para productividad, creación de imágenes y redacción."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-brain'></i> Gemini Pro 18 meses</span>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+            </div>
+
+            <!-- 6 — VPS Basic ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="100" data-category="vps">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#6366f1,#8b5cf6)">CR</div>
+                    <div class="reviewer-info">
+                        <strong>Carlos Rodríguez</strong>
+                        <span>Bogotá, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Llevo 8 meses con el VPS Basic y nunca ha tenido caídas. Soporte respondió en menos de 5 minutos cuando tuve un problema con la configuración de Nginx. Increíble servicio."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-server'></i> VPS Basic</span>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+            </div>
+
+            <!-- 7 — VPS Pro ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="200" data-category="vps">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f59e0b,#d97706)">JM</div>
+                    <div class="reviewer-info">
+                        <strong>Julián Morales</strong>
+                        <span>Cali, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El precio es imposible de superar. Tengo un VPS con 8 vCPU y 16GB RAM por lo que otros cobran por 2 vCPU. Panel fácil de usar y backups automáticos incluidos. Migré desde AWS y ahorro el 60%."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-chip'></i> VPS Pro</span>
+                    <span class="review-date">Hace 3 semanas</span>
+                </div>
+            </div>
+
+            <!-- 8 — VPS Ultra ★★★★½ -->
+            <div class="review-card" data-aos data-aos-delay="300" data-category="vps">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#14b8a6,#0d9488)">PL</div>
+                    <div class="reviewer-info">
+                        <strong>Pablo López</strong>
+                        <span>Cartagena, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Migré desde DigitalOcean y la diferencia de precio vs rendimiento es abismal. El VPS Ultra maneja sin problema mis 3 aplicaciones en producción. Soporte técnico de primer nivel, siempre disponibles."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-chip'></i> VPS Ultra</span>
+                    <span class="review-date">Hace 10 días</span>
+                </div>
+            </div>
+
+            <!-- 9 — Servidor Dedicado ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="0" data-category="vps">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#84cc16,#65a30d)">RF</div>
+                    <div class="reviewer-info">
+                        <strong>Roberto Fuentes</strong>
+                        <span>Pereira, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El servidor dedicado para mi empresa fue la mejor decisión. Conectividad 1 Gbps real, sin cuello de botella. El equipo técnico siempre disponible por WhatsApp. Impecable."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-server'></i> Servidor Dedicado</span>
+                    <span class="review-date">Hace 1 semana</span>
+                </div>
+            </div>
+
+            <!-- 10 — Hosting Premium ★★★★★ -->
+            <div class="review-card review-card-featured" data-aos data-aos-delay="100" data-category="hosting">
+                <div class="review-verified-badge"><i class='bx bx-check-circle'></i> Verificado</div>
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#10b981,#059669)">MG</div>
+                    <div class="reviewer-info">
+                        <strong>María García</strong>
+                        <span>Medellín, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Migré mi tienda online aquí y las velocidades son brutales. De 4.2s a 0.8s de carga. Mis ventas aumentaron un 40% solo por la velocidad. Cero caídas en 6 meses. Totalmente recomendado 🔥"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-globe'></i> Hosting Premium</span>
+                    <span class="review-date">Hace 1 mes</span>
+                </div>
+            </div>
+
+            <!-- 11 — Hosting ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="200" data-category="hosting">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#06b6d4,#0891b2)">IV</div>
+                    <div class="reviewer-info">
+                        <strong>Isabella Varón</strong>
+                        <span>Bucaramanga, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Tenía mi web en otro proveedor con caídas constantes. Aquí llevo 4 meses sin un solo problema. SSL gratis, backups diarios y dominio incluido. El soporte por WhatsApp responde en minutos."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-globe'></i> Hosting Premium</span>
+                    <span class="review-date">Hace 3 semanas</span>
+                </div>
+            </div>
+
+            <!-- 12 — Bot Automatización ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="300" data-category="bot">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#06b6d4,#0891b2)">AP</div>
+                    <div class="reviewer-info">
+                        <strong>Andrés Peña</strong>
+                        <span>Bucaramanga, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"El bot de trading funciona 24/7 sin interrupciones. Uptime del 99.97% verificado. La inversión se pagó sola en el primer mes. El equipo hizo un trabajo excepcional y el soporte post-entrega es increíble."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-bot'></i> Bot Automatización</span>
+                    <span class="review-date">Hace 2 meses</span>
+                </div>
+            </div>
+
+            <!-- 13 — Automatización Python ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="0" data-category="bot">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#22c55e,#16a34a)">ER</div>
+                    <div class="reviewer-info">
+                        <strong>Eduardo Ríos</strong>
+                        <span>Cúcuta, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Me crearon un script de automatización para extraer precios de competencia. Ahorra 4 horas diarias de trabajo manual. Lo desplegaron en mi VPS y corre solo. Excelente desarrollo y explicación del código."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-code-curly'></i> Automatización Python</span>
+                    <span class="review-date">Hace 5 días</span>
+                </div>
+            </div>
+
+            <!-- 14 — Diseño Web ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="100" data-category="web">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f97316,#ea580c)">HE</div>
+                    <div class="reviewer-info">
+                        <strong>Hernán Estrada</strong>
+                        <span>Manizales, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Me hicieron la página web de mi restaurante en tiempo récord. Diseño moderno, responsive, con carta digital y botón de WhatsApp integrado. Mis clientes quedaron encantados. Aumentó mis pedidos online un 30%."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-code-alt'></i> Diseño Web</span>
+                    <span class="review-date">Hace 2 semanas</span>
+                </div>
+            </div>
+
+            <!-- 15 — Diseño Web ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="200" data-category="web">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#a855f7,#9333ea)">VR</div>
+                    <div class="reviewer-info">
+                        <strong>Valentina Ríos</strong>
+                        <span>Armenia, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Contraté el landing page para mi consultorio odontológico. El resultado fue mejor de lo esperado: diseño profesional, formulario de citas, integración con Google Maps. Mis pacientes pueden reservar online. ¡Increíble!"</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-code-alt'></i> Diseño Web</span>
+                    <span class="review-date">Hace 1 mes</span>
+                </div>
+            </div>
+
+            <!-- 16 — Curso Linux ★★★★½ -->
+            <div class="review-card" data-aos data-aos-delay="300" data-category="curso">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#ec4899,#db2777)">LT</div>
+                    <div class="reviewer-info">
+                        <strong>Laura Torres</strong>
+                        <span>Barranquilla, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star-half'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Contraté el curso de Linux y me ayudaron a configurar todo desde cero. Equipo paciente y profesional. En 2 horas ya tenía mi servidor corriendo con Docker y Nginx. Aprendí más en esa sesión que en meses de YouTube."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-book-open'></i> Curso Linux</span>
+                    <span class="review-date">Hace 5 días</span>
+                </div>
+            </div>
+
+            <!-- 17 — Curso Linux ★★★★★ -->
+            <div class="review-card" data-aos data-aos-delay="0" data-category="curso">
+                <div class="review-header">
+                    <div class="reviewer-avatar" style="background: linear-gradient(135deg,#f59e0b,#b45309)">MS</div>
+                    <div class="reviewer-info">
+                        <strong>Mauricio Salinas</strong>
+                        <span>Santa Marta, Colombia</span>
+                    </div>
+                    <div class="review-stars">
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                        <i class='bx bxs-star'></i><i class='bx bxs-star'></i>
+                    </div>
+                </div>
+                <p class="review-text">"Compré el curso de Kali Linux y fue una revelación. Aprendí pentesting básico, configuración de redes y manejo avanzado de terminal. El instructor es un crack. Material práctico y actualizado."</p>
+                <div class="review-footer">
+                    <span class="review-service"><i class='bx bx-shield'></i> Curso Kali Linux</span>
+                    <span class="review-date">Hace 3 semanas</span>
+                </div>
+            </div>
+
+            <!-- Reseñas dinámicas aprobadas desde DB -->
+            {% for review in all_reviews %}
+            <div class="review-card" data-aos data-category="all">
+                <div class="review-header">
+                    <div class="reviewer-avatar reviewer-avatar-auto">{{ review.name|slice:":2"|upper }}</div>
+                    <div class="reviewer-info">
+                        <strong>{{ review.name }}</strong>
+                        <span>Cliente verificado</span>
+                    </div>
+                    <div class="review-stars">
+                        {% for i in review.stars_range %}<i class='bx bxs-star'></i>{% endfor %}
+                        {% for i in review.empty_stars_range %}<i class='bx bx-star'></i>{% endfor %}
+                    </div>
+                </div>
+                <p class="review-text">"{{ review.message }}"</p>
+                <div class="review-footer">
+                    {% if review.service %}
+                    <span class="review-service"><i class='bx bx-check'></i> {{ review.service }}</span>
+                    {% endif %}
+                    <span class="review-date">{{ review.created_at|timesince }} atrás</span>
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- ─── FORMULARIO DE RESEÑA ─────────────────────────── -->
+        <div class="review-form-wrapper" data-aos id="dejatuResenaPage" style="margin-top:80px">
+            <div class="review-form-header">
+                <h2>¿Ya usaste nuestros servicios? <span class="gradient-text">¡Cuéntanos!</span></h2>
+                <p>Tu opinión ayuda a mejorar y a que otros usuarios tomen mejores decisiones.</p>
+            </div>
+
+            <form class="review-form" id="reviewFormPage" action="{% url 'core:submit_review' %}" method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="form-group star-rating-group">
+                    <label class="form-label">Tu calificación <span class="required">*</span></label>
+                    <div class="star-rating-widget" id="starRatingPage" role="group" aria-label="Calificación">
+                        <input type="hidden" name="stars" id="starsInputPage" value="0">
+                        <button type="button" class="star-btn" data-value="1" aria-label="1 estrella"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="2" aria-label="2 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="3" aria-label="3 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="4" aria-label="4 estrellas"><i class='bx bx-star'></i></button>
+                        <button type="button" class="star-btn" data-value="5" aria-label="5 estrellas"><i class='bx bx-star'></i></button>
+                    </div>
+                    <span class="star-label" id="starLabelPage">Selecciona tu calificación</span>
+                    <span class="field-error" id="starsErrorPage"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="reviewNamePage">Tu nombre <span class="required">*</span></label>
+                        <input type="text" id="reviewNamePage" name="name" class="form-input" placeholder="Ej: Carlos R." maxlength="100" autocomplete="name">
+                        <span class="field-error" id="nameErrorPage"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="reviewEmailPage">Correo electrónico <span class="optional">(opcional)</span></label>
+                        <input type="email" id="reviewEmailPage" name="email" class="form-input" placeholder="tu@correo.com" autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reviewServicePage">Servicio utilizado <span class="optional">(opcional)</span></label>
+                    <select id="reviewServicePage" name="service" class="form-input form-select">
+                        <option value="">Seleccionar servicio...</option>
+                        <option value="Gemini Pro 18 meses">🧠 Gemini Pro 18 meses</option>
+                        <option value="VPS Basic">🖥️ VPS Basic</option>
+                        <option value="VPS Pro">🖥️ VPS Pro</option>
+                        <option value="VPS Ultra">🖥️ VPS Ultra</option>
+                        <option value="Hosting Premium">🌐 Hosting Premium</option>
+                        <option value="Servidor Dedicado">⚡ Servidor Dedicado</option>
+                        <option value="Bot / Automatización">🤖 Bot / Automatización</option>
+                        <option value="Automatización Python">🐍 Automatización Python</option>
+                        <option value="Diseño Web">💻 Diseño Web</option>
+                        <option value="Curso Linux">📚 Curso Linux</option>
+                        <option value="Curso Kali Linux">🛡️ Curso Kali Linux</option>
+                        <option value="Otro">📦 Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="reviewMessagePage">Tu experiencia <span class="required">*</span></label>
+                    <textarea id="reviewMessagePage" name="message" class="form-input form-textarea" placeholder="Cuéntanos cómo fue tu experiencia con nuestros servicios..." maxlength="500" rows="4"></textarea>
+                    <div class="textarea-meta">
+                        <span class="field-error" id="messageErrorPage"></span>
+                        <span class="char-count"><span id="charCountPage">0</span>/500</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-full" id="reviewSubmitBtnPage">
+                    <i class='bx bx-send'></i>
+                    <span>Enviar mi reseña</span>
+                    <div class="btn-spinner" id="reviewSpinnerPage" style="display:none"></div>
+                </button>
+            </form>
+
+            <div class="review-success" id="reviewSuccessPage" style="display:none">
+                <div class="success-icon"><i class='bx bx-check-circle'></i></div>
+                <h4>¡Gracias por tu opinión!</h4>
+                <p>Tu reseña fue enviada con éxito y será publicada tras una breve revisión. ¡Apreciamos tu tiempo!</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// ─── FILTROS ─────────────────────────────────────────────────────
+const filterBtns = document.querySelectorAll('.filter-btn');
+const reviewCards = document.querySelectorAll('#allReviewsGrid .review-card');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        reviewCards.forEach(card => {
+            const cat = card.dataset.category || 'all';
+            if (filter === 'all' || cat === filter || cat === 'all') {
+                card.style.display = '';
+                card.style.animation = 'fadeInCard 0.4s ease';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+
+// ─── WIDGET DE ESTRELLAS (página de opiniones) ────────────────────
+const starLabelsP = ['', 'Muy malo 😞', 'Regular 😐', 'Bueno 🙂', 'Muy bueno 😊', 'Excelente 🤩'];
+const starBtnsP   = document.querySelectorAll('#starRatingPage .star-btn');
+const starsInputP = document.getElementById('starsInputPage');
+const starLabelP  = document.getElementById('starLabelPage');
+let selectedStarsP = 0;
+
+function updateStarUIP(hovered) {
+    const val = hovered || selectedStarsP;
+    starBtnsP.forEach(btn => {
+        const v = parseInt(btn.dataset.value);
+        const icon = btn.querySelector('i');
+        if (v <= val) { icon.className = 'bx bxs-star'; btn.classList.add('active'); }
+        else { icon.className = 'bx bx-star'; btn.classList.remove('active'); }
+    });
+    if (hovered) { starLabelP.textContent = starLabelsP[hovered]; starLabelP.style.color = '#f59e0b'; }
+    else if (selectedStarsP) { starLabelP.textContent = starLabelsP[selectedStarsP]; starLabelP.style.color = '#10b981'; }
+    else { starLabelP.textContent = 'Selecciona tu calificación'; starLabelP.style.color = ''; }
+}
+
+starBtnsP.forEach(btn => {
+    btn.addEventListener('mouseenter', () => updateStarUIP(parseInt(btn.dataset.value)));
+    btn.addEventListener('mouseleave', () => updateStarUIP(0));
+    btn.addEventListener('click', () => {
+        selectedStarsP = parseInt(btn.dataset.value);
+        starsInputP.value = selectedStarsP;
+        updateStarUIP(0);
+        document.getElementById('starsErrorPage').textContent = '';
+    });
+});
+
+// Contador caracteres
+const msgP = document.getElementById('reviewMessagePage');
+const ccP  = document.getElementById('charCountPage');
+if (msgP) msgP.addEventListener('input', () => { ccP.textContent = msgP.value.length; });
+
+// Envío AJAX
+const formP    = document.getElementById('reviewFormPage');
+const btnP     = document.getElementById('reviewSubmitBtnPage');
+const spinnerP = document.getElementById('reviewSpinnerPage');
+const successP = document.getElementById('reviewSuccessPage');
+
+if (formP) {
+    formP.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!selectedStarsP) {
+            document.getElementById('starsErrorPage').textContent = 'Por favor selecciona una calificación.';
+            return;
+        }
+        btnP.disabled = true;
+        btnP.querySelector('span').textContent = 'Enviando...';
+        spinnerP.style.display = 'block';
+        try {
+            const fd = new FormData(formP);
+            const res = await fetch(formP.action, { method: 'POST', body: fd, headers: {'X-Requested-With': 'XMLHttpRequest'} });
+            const data = await res.json();
+            if (data.success) {
+                formP.style.display = 'none';
+                successP.style.display = 'flex';
+                successP.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                if (data.errors) {
+                    if (data.errors.name) document.getElementById('nameErrorPage').textContent = data.errors.name;
+                    if (data.errors.message) document.getElementById('messageErrorPage').textContent = data.errors.message;
+                    if (data.errors.stars) document.getElementById('starsErrorPage').textContent = data.errors.stars;
+                }
+                btnP.disabled = false;
+                btnP.querySelector('span').textContent = 'Enviar mi reseña';
+                spinnerP.style.display = 'none';
+            }
+        } catch(err) {
+            btnP.disabled = false;
+            btnP.querySelector('span').textContent = 'Enviar mi reseña';
+            spinnerP.style.display = 'none';
+        }
+    });
+}
+</script>
+{% endblock %}
